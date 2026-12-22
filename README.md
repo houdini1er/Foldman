@@ -7,9 +7,9 @@
 > - **Unfolded layout:** the library is a rack of albums (folders) on the left, the player on the right. Tap an album to open it, slide an album or a tape to the right to play it.
 > - **Folded screen:** dark slate player; the tape follows the hinge angle and ejects as the phone opens (playback stops, then resumes when you close it).
 > - **PHONES** lights up green when headphones are connected.
-> - **Spotify** as a source (new in v1.1): Foldman drives the Spotify app's media session, like YT Music.
+> - **Spotify** as a source (new in v1.1): Foldman drives the Spotify app's media session, like YT Music. The window shows what Spotify is playing: cover, title, artist, album and a progress bar.
 > - **Screen stays awake while a tape plays** (new in v1.2); it sleeps normally when paused, stopped, or when you leave Foldman.
-> - **Web radio** as a source (new in v1.3): eight French stations ready, search about 50 000 more or paste a stream URL, star the ones you keep. AMS changes station.
+> - **Web radio** as a source (new in v1.3): eight French stations ready, search about 50 000 more or paste a stream URL, star the ones you keep. AMS changes station. The window becomes a radio display: station name, song title scrolling past, and a spectrum analyser that follows the real audio.
 >
 > See [Five ways to load a tape](#five-ways-to-load-a-tape).
 >
@@ -73,7 +73,7 @@ Foldman reads the hinge and rebuilds itself for each posture, without stopping t
 | 🗂 | **Local folder** | Pick any folder on the phone. MP3, FLAC, M4A, OGG, Opus, WAV and more play through Media3 in the background, with the system media controls and headphone keys. Album art comes from the files' embedded art or a `cover.jpg` / `folder.png` beside them, and each sub-folder becomes an album. |
 | 📻 | **Web radio** (new in this fork) | Internet radio played by Foldman's own player, so it keeps going in the background with the media notification. Eight French stations are saved to start with (FIP, France Inter, France Info, France Culture, France Musique, Mouv', TSF Jazz, Radio Nova). Search the free [Radio Browser](https://www.radio-browser.info) directory (about 50 000 stations) or paste a stream URL, and tap ☆ to keep a station. The window turns into a radio display: a green LCD with the station name and the song title scrolling past, above a spectrum analyser that follows the real audio. When the station sends it, the song title is shown there and in the notification. AMS steps through the list; REW/FF do nothing on a live broadcast, and the counter reads LIVE. |
 | 🍎 | **Apple Music** | Sign in through Apple's MusicKit, browse your library playlists inside Foldman, and stream them in-app. Apple's player runs in its own process: if Apple's native code crashes, the music picks up again on the same song a few seconds later, and Foldman never closes. |
-| 🟢 | **Spotify** (new in this fork) | Foldman drives the Spotify app's own media session, like YT Music: play, pause, REW/FF, skip (AMS), the title and cover on the cassette label, and the queue. You pick what to play in Spotify itself; Foldman can't browse your Spotify library. Needs notification access, and no Spotify developer key. If the music cuts out when Spotify is in the background, set Spotify's battery to *Unrestricted* (Settings → Apps → Spotify → Battery). |
+| 🟢 | **Spotify** (new in this fork) | Foldman drives the Spotify app's own media session, like YT Music: play, pause, REW/FF, skip (AMS), the queue, and a now-playing display in the window (cover, title, artist, album and a progress bar) in place of the cassette. You pick what to play in Spotify itself; Foldman can't browse your Spotify library. Needs notification access, and no Spotify developer key. If the music cuts out when Spotify is in the background, set Spotify's battery to *Unrestricted* (Settings → Apps → Spotify → Battery). |
 | ▶️ | **YT Music** (and Apple Music without MusicKit) | Foldman drives the app's own media session: the keys, REW/FF, skip, artwork on the label and the queue all work on it, and you pick what to play in the app itself. |
 
 <p align="center">
