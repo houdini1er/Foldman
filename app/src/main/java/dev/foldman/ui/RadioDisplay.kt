@@ -149,7 +149,7 @@ fun DrawScope.drawRadioDisplay(ui: DeckUi, eq: RadioEq, nowMs: Long, measurer: T
 }
 
 /** Draws [text] at ([x], [y]); wider than [width] it scrolls left, with a pause at the start. */
-private fun DrawScope.marquee(text: androidx.compose.ui.text.TextLayoutResult, x: Float, y: Float, width: Float, nowMs: Long, lane: Int) {
+internal fun DrawScope.marquee(text: androidx.compose.ui.text.TextLayoutResult, x: Float, y: Float, width: Float, nowMs: Long, lane: Int) {
     val tw = text.size.width.toFloat()
     if (tw <= width) {
         drawText(text, topLeft = Offset(x, y))

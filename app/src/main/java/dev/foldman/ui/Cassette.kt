@@ -66,7 +66,8 @@ fun TapeWindow(ui: DeckUi, anim: DeckAnimations, modifier: Modifier = Modifier, 
     val measurer = rememberTextMeasurer()
     val shell by androidx.compose.animation.animateColorAsState(DeckColors.shell(ui.source), tween(600), label = "shell")
     val isRadio = ui.source == Source.RADIO
-    val (eq, clock) = rememberRadioClock(isRadio, ui.transport == Transport.PLAYING)
+    val isSpotify = ui.source == Source.SPOTIFY
+    val (eq, clock) = rememberRadioClock(isRadio || isSpotify, ui.transport == Transport.PLAYING)
     Canvas(
         modifier
             .quarterTurn(vertical)
@@ -99,6 +100,9 @@ fun TapeWindow(ui: DeckUi, anim: DeckAnimations, modifier: Modifier = Modifier, 
                 if (isRadio) {
                     // No tape for a live station: the window shows the station display and an equaliser.
                     drawRadioDisplay(ui, eq, clock(), measurer, rim)
+                } else if (isSpotify) {
+                    // Spotify has no tape either: the window shows what the Spotify app is playing.
+                    drawSpotifyDisplay(ui, clock(), measurer, rim)
                 } else withTransform({
                     translate(-CROP.left * u, -CROP.top * u)
                     scale(u, u, Offset.Zero)
@@ -325,7 +329,7 @@ private fun placeholderTitle(ui: DeckUi) = when (ui.source) {
 }
 
 /** Centre-crops [image] to fill [dst], like a printed label. */
-private fun DrawScope.drawCroppedImage(image: ImageBitmap, dst: Rect) {
+internal fun DrawScope.drawCroppedImage(image: ImageBitmap, dst: Rect) {
     val dstRatio = dst.width / dst.height
     val srcRatio = image.width.toFloat() / image.height
     val (sw, sh) = if (srcRatio > dstRatio) (image.height * dstRatio) to image.height.toFloat() else image.width.toFloat() to (image.width / dstRatio)
