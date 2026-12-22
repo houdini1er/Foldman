@@ -78,7 +78,12 @@ Foldman reads the hinge and rebuilds itself for each posture, without stopping t
 
 <p align="center">
   <img src="docs/media/spotify-fork.gif" alt="Unfolded, split screen with Spotify: Foldman drives the Spotify app, and the cassette rack also holds web radio stations" width="720"><br>
-  <sub>Unfolded, Spotify side by side: the title, artist and cover on the label come from the Spotify app; the keys drive it, and you pick songs in Spotify.</sub>
+  <sub>Unfolded, split screen next to Spotify: the keys drive the Spotify app, and you pick songs in Spotify.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/media/displays-fork.jpg" alt="Left: the Spotify display, with the cover, title, artist and a progress bar. Right: the web radio display, with the station name, the song scrolling past and a spectrum analyser." width="560"><br>
+  <sub>Left: with Spotify, the window shows what the app is playing. Right: with web radio, it shows the station, the song title scrolling past and a spectrum analyser that follows the real audio.</sub>
 </p>
 
 The album art is printed on the cassette label, so you only see it around the reels, the way you would on a real tape. Its colours also tint the paper strip with the handwritten title.
