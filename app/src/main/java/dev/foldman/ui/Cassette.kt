@@ -65,6 +65,8 @@ const val TAPE_WINDOW_ASPECT = 84f / 36f
 fun TapeWindow(ui: DeckUi, anim: DeckAnimations, modifier: Modifier = Modifier, vertical: Boolean = false) {
     val measurer = rememberTextMeasurer()
     val shell by androidx.compose.animation.animateColorAsState(DeckColors.shell(ui.source), tween(600), label = "shell")
+    val isRadio = ui.source == Source.RADIO
+    val (eq, clock) = rememberRadioClock(isRadio, ui.transport == Transport.PLAYING)
     Canvas(
         modifier
             .quarterTurn(vertical)
@@ -94,7 +96,10 @@ fun TapeWindow(ui: DeckUi, anim: DeckAnimations, modifier: Modifier = Modifier, 
         val dy = if (vertical) slide * size.height * 1.15f else -slide * size.height * 1.3f - pop * u * 5f
         clipPath(tapePath) {
             translate(dx, dy) {
-                withTransform({
+                if (isRadio) {
+                    // No tape for a live station: the window shows the station display and an equaliser.
+                    drawRadioDisplay(ui, eq, clock(), measurer, rim)
+                } else withTransform({
                     translate(-CROP.left * u, -CROP.top * u)
                     scale(u, u, Offset.Zero)
                 }) {
